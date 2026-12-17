@@ -3,6 +3,7 @@ import { Link, useRouter, toHref } from '../router.jsx'
 import { contact, services } from '../content.js'
 
 const nav = [
+  ['/', 'home'],
   ['/services', 'services'],
   ['/projects', 'projects'],
   ['/about', 'about'],
@@ -20,7 +21,7 @@ export function Nav() {
         </Link>
         <div className={'links' + (open ? ' open' : '')} id="links">
           {nav.map(([to, label]) => (
-            <Link key={to} to={to} onClick={close} aria-current={path === to || path.startsWith(to + '/') ? 'page' : undefined}>
+            <Link key={to} to={to} onClick={close} aria-current={path === to || (to !== '/' && path.startsWith(to + '/')) ? 'page' : undefined}>
               {label}
             </Link>
           ))}

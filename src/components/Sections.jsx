@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, toHref } from '../router.jsx'
 import { Words } from './Words.jsx'
-import { about, contact, principles, projects, services } from '../content.js'
+import { about, contact, principles, projects, reels, services } from '../content.js'
 
 export function Ticker() {
   const words = ['social media management', 'content creation', 'community management', 'reels', 'video production', 'event videography', 'video editing', 'instagram & facebook']
@@ -16,13 +16,30 @@ export function Ticker() {
 
 export function Reels() {
   const strip = useRef(null)
+  const dialog = useRef(null)
+  const [open, setOpen] = useState(null)
   const step = d => {
     const r = strip.current.querySelector('.reel')
     strip.current.scrollBy({ left: d * (r ? r.getBoundingClientRect().width + 20 : 260), behavior: 'smooth' })
   }
-  // To add a reel, replace a placeholder below with
-  // { src: 'reels/reel-1.mp4', poster: 'reels/reel-1.jpg', cap: 'event · booth walkthrough' } and put the files in public/reels/.
-  const reels = [null, null, null, null, null, null]
+
+  // Each reel plays silently while it is on screen and pauses when it scrolls away.
+  // Nothing is downloaded until a reel comes into view.
+  useEffect(() => {
+    const vids = [...strip.current.querySelectorAll('video')]
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const v = e.target
+        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause()
+      }
+    }, { threshold: 0.5 })
+    vids.forEach(v => io.observe(v))
+    return () => io.disconnect()
+  }, [])
+
+  const show = r => { setOpen(r); dialog.current.showModal() }
+  const hide = () => dialog.current.close()
+
   return (
     <section className="band reels" style={{ paddingBottom: 0 }} aria-labelledby="reels-h">
       <div className="wrap">
@@ -35,11 +52,19 @@ export function Reels() {
         </div>
         <div className="strip" ref={strip} tabIndex={0} aria-label="Reels"
           onKeyDown={e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}>
-          {reels.map((r, i) => r
-            ? <div className="reel" key={i}><ClickVideo {...r} /><span className="cap">{r.cap}</span></div>
-            : <div className="reel empty" key={i}><span className="play" /><b>reel {String(i + 1).padStart(2, '0')}</b><small>vertical video 9:16</small></div>)}
+          {reels.map(r => (
+            <button type="button" className={'reel ' + r.shape} key={r.src} onClick={() => show(r)} aria-label={'Play ' + r.cap + ' with sound'}>
+              <video src={toHref('/' + r.src)} poster={toHref('/' + r.poster)} muted loop playsInline preload="none" />
+              <span className="sound" aria-hidden="true">tap for sound</span>
+              <span className="cap">{r.cap}</span>
+            </button>
+          ))}
         </div>
       </div>
+      <dialog className="viewer" ref={dialog} onClose={() => setOpen(null)} onClick={e => { if (e.target === e.currentTarget) hide() }}>
+        {open && <video className={open.shape} src={toHref('/' + open.src)} poster={toHref('/' + open.poster)} controls autoPlay playsInline />}
+        <button type="button" className="x" onClick={hide} aria-label="Close video">×</button>
+      </dialog>
     </section>
   )
 }

@@ -112,3 +112,15 @@ export const pages = {
 for (const s of services) pages['/services/' + s.slug] = { title: s.title, description: s.description }
 
 export const notFound = { title: 'Page not found | Aura', description: 'This page does not exist.' }
+
+// Reels on the home page. Files live in public/reels/. shape: 'v' = vertical 9:16, 'h' = landscape 16:9.
+// To add one: compress it, put the .mp4 and a .jpg cover in public/reels/, and add a line here.
+export const reels = [
+  { src: 'reels/masar-1.mp4', poster: 'reels/masar-1.jpg', shape: 'v', cap: 'masar · 01' },
+  { src: 'reels/agri-expo.mp4', poster: 'reels/agri-expo.jpg', shape: 'h', cap: 'agri expo recap' },
+  { src: 'reels/masar-4.mp4', poster: 'reels/masar-4.jpg', shape: 'v', cap: 'masar · 04' },
+  { src: 'reels/masar-2.mp4', poster: 'reels/masar-2.jpg', shape: 'h', cap: 'masar · 02' },
+  { src: 'reels/masar-6.mp4', poster: 'reels/masar-6.jpg', shape: 'v', cap: 'masar · 06' },
+  { src: 'reels/masar-3.mp4', poster: 'reels/masar-3.jpg', shape: 'h', cap: 'masar · 03' },
+  { src: 'reels/masar-5.mp4', poster: 'reels/masar-5.jpg', shape: 'h', cap: 'masar · 05' },
+]
