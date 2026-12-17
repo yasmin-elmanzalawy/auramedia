@@ -16,18 +16,16 @@ const urlFor = path => siteUrl + (path === '/' ? '/' : path + '/')
 
 const org = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'LocalBusiness'],
+  '@type': 'Organization',
   '@id': siteUrl + '/#org',
   name: 'Aura',
   alternateName: 'AURA Media',
-  description: 'Digital marketing agency in Egypt offering social media management, content creation and community management.',
+  description: 'Digital marketing agency offering social media management, content creation and community management.',
   url: siteUrl + '/',
   logo: siteUrl + '/logo.png',
   image: siteUrl + '/og-image.jpg',
   email: contact.email,
   telephone: '+' + contact.phoneIntl,
-  address: { '@type': 'PostalAddress', addressCountry: 'EG' },
-  areaServed: { '@type': 'Country', name: 'Egypt' },
   foundingDate: '2026',
   sameAs: [contact.instagram, contact.facebook].filter(Boolean),
 }

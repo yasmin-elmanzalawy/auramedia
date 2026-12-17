@@ -6,7 +6,6 @@ export const contact = {
   phoneIntl: '201153500056', // used for WhatsApp and tel: links
   whatsappName: 'Fares',
   reply: 'we usually reply the same day',
-  location: 'Egypt',
   // Add the full links when ready, e.g. 'https://www.instagram.com/aura...'
   instagram: '',
   facebook: '',
@@ -19,10 +18,10 @@ export const services = [
     short: 'A monthly content calendar, publishing, tracking and an honest review of what worked.',
     body: [
       'We plan and run your Instagram, Facebook and other channels from start to finish: a monthly content calendar, publishing, performance tracking and a review of what worked and what to change.',
-      'Good social media management in Egypt means a steady presence that reflects your brand.',
+      'Good social media management means a steady presence that reflects your brand.',
     ],
     tags: ['monthly content calendar', 'publishing', 'performance tracking', 'what worked, what to change'],
-    title: 'Social Media Management in Egypt | Aura',
+    title: 'Social Media Management | Aura',
     description: 'Aura plans and runs your Instagram, Facebook and other channels: monthly content calendar, publishing, tracking and honest reviews.',
   },
   {
@@ -33,7 +32,7 @@ export const services = [
       'Posts, reels, graphics and video made for your brand. We handle concepts, scripts, shooting, video editing and design, all in one consistent style, so your content is easy to recognise and worth sharing.',
     ],
     tags: ['concepts & scripts', 'shooting', 'video editing', 'reels & graphics', 'design'],
-    title: 'Content Creation Agency in Egypt | Aura',
+    title: 'Content Creation Agency | Aura',
     description: 'Posts, reels, graphics and video for your brand: concepts, scripts, shooting, video editing and design in one consistent style.',
   },
   {
@@ -45,7 +44,7 @@ export const services = [
       'Your followers feel heard, and nothing falls through the cracks.',
     ],
     tags: ['comments', 'messages & DMs', 'your brand voice', 'flags for you'],
-    title: 'Community Management in Egypt | Aura',
+    title: 'Community Management | Aura',
     description: "Aura replies to comments and messages in your brand's voice, keeps the conversation going and flags what needs your attention.",
   },
 ]
@@ -72,40 +71,39 @@ export const projects = [
     name: 'good game adv: event videography and video editing',
     what: 'events · videography · video editing',
     body: "We filmed Good Game Adv's events and edited the footage into polished videos that show their booths and event work.",
-    // Add the video here when ready, e.g. { src: 'videos/good-game.mp4', poster: 'videos/good-game.jpg' }
-    video: null,
+    video: { src: 'reels/masar-5.mp4', poster: 'reels/masar-5.jpg' },
   },
 ]
 
 export const about = {
   intro: [
-    'Aura is a digital marketing agency based in Egypt, specialising in social media management, content creation and community management. We started in 2026 with a simple belief: a brand’s page should look and sound like the brand every day, not only during a campaign.',
+    'Aura is a digital marketing agency specialising in social media management, content creation and community management. We started in 2026 with a simple belief: a brand’s page should look and sound like the brand every day, not only during a campaign.',
     'We treat every client as our first. That means full focus on your brand, a small team that knows your business, and work delivered on the day we said it would be. We take on a limited number of brands so each one gets proper attention.',
   ],
-  mission: 'To help brands in Egypt show up online with consistent, good-looking content and a real conversation with their audience, so the people who follow them trust them and buy from them.',
-  vision: 'To become the social media agency Egyptian brands trust with their entire online presence, known for creative work and honest communication.',
+  mission: 'To help brands show up online with consistent, good-looking content and a real conversation with their audience, so the people who follow them trust them and buy from them.',
+  vision: 'To become the social media agency brands trust with their entire online presence, known for creative work and honest communication.',
 }
 
 // Title (under 60 characters) and description (under 155) for each page.
 export const pages = {
   '/': {
-    title: 'Aura | Social Media Management Agency in Egypt',
-    description: 'Aura is a digital marketing agency in Egypt offering social media management, content creation and community management. Full focus, on-time delivery.',
+    title: 'Aura | Social Media Management & Content Creation Agency',
+    description: 'Aura is a digital marketing agency offering social media management, content creation and community management. Full focus, on-time delivery.',
   },
   '/about': {
-    title: 'About Aura | Digital Marketing Agency in Egypt',
-    description: 'Aura is a digital marketing agency in Egypt. We take on a limited number of brands so each one gets full focus and on-time delivery.',
+    title: 'About Aura | Digital Marketing Agency',
+    description: 'Aura is a digital marketing agency. We take on a limited number of brands so each one gets full focus and on-time delivery.',
   },
   '/services': {
-    title: 'Services | Social Media Agency in Egypt | Aura',
-    description: 'Social media management, content creation and community management for brands in Egypt, from one small, focused team.',
+    title: 'Services | Social Media Management Agency | Aura',
+    description: 'Social media management, content creation and community management for brands, from one small, focused team.',
   },
   '/projects': {
-    title: 'Projects | Video Production in Egypt | Aura',
+    title: 'Projects | Event Videography & Video Editing | Aura',
     description: 'Work by Aura, including event videography and video editing for Good Game Adv.',
   },
   '/contact': {
-    title: 'Contact Aura | Social Media Agency in Egypt',
+    title: 'Contact Aura | Social Media Agency',
     description: 'Tell us about your brand. Email Sales@auramedias.com or WhatsApp +20 11 53500056 and we usually reply the same day.',
   },
 }

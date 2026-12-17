@@ -191,7 +191,6 @@ export function Contact({ Heading = 'h2', title = 'slide into our dms.' }) {
             <span className="who">email</span><a className="big" href={'mailto:' + contact.email}>{contact.email}</a>
             <span className="who">call or whatsapp {contact.whatsappName.toLowerCase()}</span>
             <a className="big" href={'https://wa.me/' + contact.phoneIntl}>{contact.phoneDisplay}</a>
-            <span className="who">where</span><span className="big">{contact.location}</span>
             <span className="hand">{contact.reply}</span>
           </div>
           <form onSubmit={onSubmit} noValidate>

@@ -46,7 +46,7 @@ export function Footer() {
       <div className="wrap fgrid">
         <div>
           <img src={toHref('/logo.png')} alt="Aura" width="61" height="28" loading="lazy" />
-          <p>a social media management and content creation agency in {contact.location.toLowerCase()}</p>
+          <p>a social media management and content creation agency</p>
         </div>
         <div className="flinks">
           <b>services</b>

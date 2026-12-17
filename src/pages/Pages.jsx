@@ -9,20 +9,20 @@ export function Home() {
       <header className="band hero">
         <div className="wrap">
           <h1>
-            <span className="kicker">social media management and content creation agency in egypt</span>
+            <span className="kicker">social media management and content creation agency</span>
             <Words text="your brand, but make it" /> <span className="mark"><Words text="human." start={5} /></span>
           </h1>
           <div className="heroin">
             <div className="intro">
               <p className="sub">Your brand gets our <span className="wiggle">full attention</span>, on time, every time.</p>
-              <p>We're <b>Aura</b>, a digital marketing agency in Egypt. We plan your page, film and edit your content, and reply to your followers in your brand's voice.</p>
+              <p>We're <b>Aura</b>, a digital marketing agency. We plan your page, film and edit your content, and reply to your followers in your brand's voice.</p>
               <div className="btns"><Link className="btn" to="/contact">talk to us</Link><Link className="btn alt" to="/projects">see the work</Link></div>
               <span className="scribble hand">every client is our first client.</span>
             </div>
             <div className="notes box" role="img" aria-label="A notes-app shoot list for a sample shoot day, three of five shots done">
               <span className="sticker s1">reels &gt; posts</span>
               <span className="sticker s3">real faces only</span>
-              <span className="sticker s2">made in egypt</span>
+              <span className="sticker s2">no stock photos</span>
               <div className="bar"><span>Notes</span><span>Thu 9:41</span></div>
               <h3>shoot day: café</h3>
               <p className="nsub">reels + photos for the whole month</p>
@@ -100,7 +100,7 @@ export function About() {
   return (
     <>
       <PageHead title="about aura.">
-        <p>A digital marketing agency in Egypt for social media management, content creation and community management.</p>
+        <p>A digital marketing agency for social media management, content creation and community management.</p>
       </PageHead>
       <section className="band" style={{ paddingTop: 0 }} aria-labelledby="story-h">
         <div className="wrap about">
@@ -134,7 +134,7 @@ export function Services() {
   return (
     <>
       <PageHead title="our services.">
-        <p>Social media management, content creation and community management for brands in Egypt. Grab one service or all three.</p>
+        <p>Social media management, content creation and community management for your brand. Grab one service or all three.</p>
       </PageHead>
       <section className="band" style={{ paddingTop: 0 }} aria-label="Services">
         <div className="wrap"><ServiceCards headingLevel="h2" /></div>
@@ -150,7 +150,7 @@ export function Service({ slug }) {
   const others = services.filter(x => x.slug !== slug)
   return (
     <>
-      <PageHead crumbs={[['/services', 'services'], ['/services/' + s.slug, s.name]]} title={s.name + (s.slug === 'content-creation' ? ' agency in egypt' : ' in egypt')}>
+      <PageHead crumbs={[['/services', 'services'], ['/services/' + s.slug, s.name]]} title={s.name + '.'}>
         {s.body.map((t, i) => <p key={i}>{t}</p>)}
         <div className="btns"><Link className="btn" to="/contact">talk to us</Link></div>
       </PageHead>
@@ -181,7 +181,7 @@ export function Projects() {
   return (
     <>
       <PageHead title="our projects.">
-        <p>Event videography, video editing and content for brands in Egypt.</p>
+        <p>Event videography, video editing and content for brands.</p>
       </PageHead>
       <section className="band dark" aria-label="Projects">
         <div className="wrap">
