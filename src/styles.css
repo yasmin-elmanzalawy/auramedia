@@ -94,7 +94,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(-
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .case{grid-column:span 4;position:relative;border:3px solid var(--cream);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;min-height:250px}
 .case.w{grid-column:span 8}
-.case h3{font-size:clamp(22px,2.4vw,32px);margin-top:auto}
+.case h2,.case h3{font-size:clamp(22px,2.4vw,32px);margin-top:auto}
 .case p{font-size:15px;max-width:30em;opacity:.9}
 .case .what{font-size:13px;font-weight:700;opacity:.8}
 .case .sticker{top:-16px;right:18px;transform:rotate(6deg);font-size:12px;padding:8px 12px}
@@ -212,8 +212,8 @@ footer img{height:28px;width:auto;margin-right:auto}
 @media(max-width:600px){.reel{height:360px}.reel.h{height:auto;width:84vw}.viewer .x{top:8px;right:8px}.kicker{font-size:12px;padding:6px 12px}.logo img{height:30px}.wa{display:none}.actions{gap:8px}.navin .btn,.menu{padding:0 14px}.svc,.svc.two-up,.two,.fgrid{grid-template-columns:1fr}.case,.case.w{grid-column:span 12}.s3{bottom:-24px;right:-6px}.s1{right:-4px}.notes{transform:rotate(1deg)}}
 
 /* ---------- motion ---------- */
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
-.w>span{display:inline-block}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
+.wd>span{display:inline-block}
 .curtain{position:fixed;inset:0;z-index:90;background:var(--wine);display:grid;place-items:center;transform:translateY(100%);visibility:hidden;pointer-events:none}
 .curtain::before{content:"";position:absolute;inset:-14px 0 auto;height:14px;background:var(--gold)}
 .curtain span{font:800 clamp(40px,9vw,140px)/1 'Unbounded',sans-serif;letter-spacing:-.03em;color:var(--cream);text-transform:lowercase;opacity:0;transform:translateY(40px)}
@@ -224,8 +224,8 @@ footer img{height:28px;width:auto;margin-right:auto}
 
 @media(prefers-reduced-motion:no-preference){
   /* words rise into view once the loader has gone */
-  html.ready .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + .15s)}
-  html.ready [data-rv="0"] .w>span{animation:none;transform:translateY(110%)}
+  html.ready .wd>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + .15s)}
+  html.ready [data-rv="0"] .wd>span{animation:none;transform:translateY(110%)}
   @keyframes rise{from{transform:translateY(110%) rotate(6deg)}to{transform:none}}
 
   html.ready nav{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
@@ -265,6 +265,6 @@ footer img{height:28px;width:auto;margin-right:auto}
   /* sections fade up as you scroll to them (set up in App.jsx) */
   [data-rv]{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
   [data-rv="0"]{opacity:0;transform:translateY(40px)}
-  [data-rv="0"]:has(.w){opacity:1;transform:none}
+  [data-rv="0"]:has(.wd){opacity:1;transform:none}
   .msg[data-rv="0"]{transform:translateY(24px) scale(.9)}
 }
