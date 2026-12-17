@@ -22,8 +22,9 @@ npm run dev
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
 
-### Connecting the custom domain
+### Custom domain
 
-1. Set `siteUrl` in `site.config.js` to the domain, e.g. `https://auramedias.com`.
-2. Create `public/CNAME` containing just the domain, e.g. `auramedias.com`.
-3. In the repository's Settings → Pages, enter the domain, and add the DNS records GitHub shows at your domain provider.
+The site is served at https://auramedias.com (`siteUrl` in `site.config.js`, and `public/CNAME`).
+DNS is managed in Squarespace: four A records on `@` pointing to GitHub Pages
+(185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME on `www` pointing to `yasmin-elmanzalawy.github.io`.
+The domain is also set in the repository's Settings → Pages.
