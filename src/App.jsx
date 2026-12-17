@@ -19,6 +19,32 @@ function pageFor(path) {
   return <NotFound />
 }
 
+// Sections fade up as they scroll into view. The hero has its own entrance animation, so it is left out.
+const REVEAL = 'main h2, main .head p, .box, .case, .msg, .typing, .reel, .pills li, .cgrid > div, .about p, .about .btns, main .note'
+function useReveal(path) {
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const els = [...document.querySelectorAll(REVEAL)].filter(el => !el.closest('.hero, .phero, .notes'))
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const el = e.target
+        io.unobserve(el)
+        el.dataset.rv = '1'
+        // Once it has arrived, drop the reveal styles so hover effects keep their own timing.
+        setTimeout(() => { el.removeAttribute('data-rv'); el.style.transitionDelay = '' }, 1400)
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+    for (const el of els) {
+      const i = [...el.parentElement.children].indexOf(el)
+      el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms'
+      el.dataset.rv = '0'
+      io.observe(el)
+    }
+    return () => io.disconnect()
+  }, [path])
+}
+
 export const metaFor = path => pages[path] || notFound
 
 function Page() {
@@ -30,6 +56,7 @@ function Page() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', m.description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', siteUrl + (path === '/' ? '/' : path + '/'))
   }, [path])
+  useReveal(path)
   return (
     <>
       <a className="skip" href="#main">skip to content</a>

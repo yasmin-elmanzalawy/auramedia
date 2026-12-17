@@ -1,4 +1,5 @@
 import { Link } from '../router.jsx'
+import { Words } from '../components/Words.jsx'
 import { about, principles, projects, services } from '../content.js'
 import { Contact, HowWeWork, MissionVision, ProjectGrid, Reels, ServiceCards, Team, Ticker } from '../components/Sections.jsx'
 
@@ -7,7 +8,10 @@ export function Home() {
     <>
       <header className="band hero">
         <div className="wrap">
-          <h1>social media management and <span className="mark">content creation</span> agency in egypt</h1>
+          <h1>
+            <span className="kicker">social media management and content creation agency in egypt</span>
+            <Words text="your brand, but make it" /> <span className="mark"><Words text="human." start={5} /></span>
+          </h1>
           <div className="heroin">
             <div className="intro">
               <p className="sub">Your brand gets our <span className="wiggle">full attention</span>, on time, every time.</p>
@@ -85,7 +89,7 @@ function PageHead({ crumbs, title, children }) {
             {crumbs.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
           </ol>
         )}
-        <h1>{title}</h1>
+        <h1><Words text={title} /></h1>
         {children && <div className="plead">{children}</div>}
       </div>
     </header>

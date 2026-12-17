@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, toHref } from '../router.jsx'
+import { Words } from './Words.jsx'
 import { about, contact, principles, projects, services } from '../content.js'
 
 export function Ticker() {
@@ -158,7 +159,7 @@ export function Contact({ Heading = 'h2', title = 'slide into our dms.' }) {
   return (
     <section className="band contact" id="contact" aria-labelledby="contact-h">
       <div className="wrap">
-        <Heading id="contact-h">{title}</Heading>
+        <Heading id="contact-h"><Words text={title} /></Heading>
         <div className="cgrid">
           <div>
             <p className="lead">Tell us about your brand and we'll get back to you.</p>
